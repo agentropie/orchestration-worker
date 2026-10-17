@@ -4,10 +4,10 @@ Labels: `repo:yoplai`, `repo:yoplai-extensions`. The label decides which of the 
 
 ## Repos
 
-| Label | Repo | GitHub owner for `gh` | Reference checkout (read-only) |
-|---|---|---|---|
-| `repo:yoplai` | https://github.com/tobalsan/yoplai.git | `tobalsan` | `~/code/algodyn/yoplai/platform` |
-| `repo:yoplai-extensions` | https://github.com/tobalsan/yoplai-extensions.git | `tobalsan` | none: clone from GitHub |
+| Label | Repo | Reference checkout (read-only) |
+|---|---|---|
+| `repo:yoplai` | https://github.com/tobalsan/yoplai.git | `~/code/algodyn/yoplai/platform` |
+| `repo:yoplai-extensions` | https://github.com/tobalsan/yoplai-extensions.git | none: clone from GitHub |
 
 Do not use `~/code/algodyn/yoplai/extensions` for extensions work: it tracks a different remote (`algodynai/aihub-extensions`), not `tobalsan/yoplai-extensions`.
 

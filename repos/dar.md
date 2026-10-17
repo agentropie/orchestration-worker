@@ -4,10 +4,10 @@ Labels: `repo:dar`, `repo:dar-extensions`. The label decides which of the two re
 
 ## Repos
 
-| Label | Repo | GitHub owner for `gh` | Reference checkout (read-only) |
-|---|---|---|---|
-| `repo:dar` | https://github.com/tobalsan/dar.git | `tobalsan` | `~/code/agentropy/dar` |
-| `repo:dar-extensions` | https://github.com/agentropie/dar-extensions.git | `agentropie` | `~/code/agentropy/dar-extensions` |
+| Label | Repo | Reference checkout (read-only) |
+|---|---|---|
+| `repo:dar` | https://github.com/tobalsan/dar.git | `~/code/agentropy/dar` |
+| `repo:dar-extensions` | https://github.com/agentropie/dar-extensions.git | `~/code/agentropy/dar-extensions` |
 
 ## Rules
 

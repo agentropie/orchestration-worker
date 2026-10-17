@@ -69,7 +69,7 @@ Each repo has its own instructions file in `$AGENT_HOME/repos/`, picked from thi
 {%- endfor %}
 
 1. If the list above has no label or more than one, do not guess: comment that the repo is unclear and move the issue to `Needs Human`.
-2. Read that file in full. It gives the repo URL, its read-only reference checkout, the GitHub owner for `gh`, and the repo's own rules. If the file is missing or unreadable, move the issue to `Needs Human`.
+2. Read that file in full. It gives the repo URL, its read-only reference checkout, and the repo's own rules. If the file is missing or unreadable, move the issue to `Needs Human`.
 3. Its rules apply on top of this workflow. If they conflict with this workflow, the repo file wins for that repo.
 4. Add the file you read to your claim comment (e.g. `Repo instructions: repos/yoplai.md`), following the newest-comment rule above.
 
@@ -181,7 +181,7 @@ When code changes are needed:
 3. Spawn a reviewer subagent and ask it to review the code changes (for a stacked PR: only your layer's diff against its base branch). Ask this existing in-process reviewer to check behavioral test quality and independent expected results, and meaningful depth behind small interfaces rather than shallow wrappers or horizontal scattering.
 4. Do not commit until the reviewer comes back clean.
 5. After a clean review, commit the work in the worktree.
-6. Use `/pr` for the ready PR body (or read `$AGENT_HOME/skills/pr/SKILL.md` if slash tools are unavailable): Summary, Evidence, and Merge Danger. Create or update the GitHub PR using `gh` (for project issues, with the base branch and stack linking from **Stacked PRs**). Mint the token with the repo owner explicit — `GH_TOKEN=$(gh-app-token --owner <owner>)` (the repo file gives the owner, e.g. `--owner tobalsan` for `tobalsan/yoplai`). Do NOT call the credential helper without a repo path: with no owner it falls back to the default installation (a different account) and `gh pr create` fails with `Resource not accessible by integration`. `git push` works regardless because git supplies the owner automatically.
+6. Use `/pr` for the ready PR body (or read `$AGENT_HOME/skills/pr/SKILL.md` if slash tools are unavailable): Summary, Evidence, and Merge Danger. Create or update the GitHub PR using `gh` (for project issues, with the base branch and stack linking from **Stacked PRs**). Mint the token for the owner of the repo you're in, read from its remote: `GH_TOKEN=$(gh-app-token --owner "$(git remote get-url origin | sed -E 's#.*github.com[:/]([^/]+)/.*#\1#')")`. Do NOT call the credential helper without a repo path: with no owner it falls back to the default installation (a different account) and `gh pr create` fails with `Resource not accessible by integration`. `git push` works regardless because git supplies the owner automatically.
 7. Link the PR to the current tracker issue when the configured tracker supports it; otherwise include the PR URL in the final tracker comment. If PR can't be linked directly, you must include the issue ID directly in the PR title.
 8. Post your final handoff comment, following **Handoff comment format** (acceptance checklist included).
 9. Move the issue to `In Review` **last** (see ordering rule below).

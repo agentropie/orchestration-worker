@@ -4,9 +4,9 @@ Label: `repo:threadit`.
 
 ## Repo
 
-| Label | Repo | GitHub owner for `gh` | Reference checkout (read-only) |
-|---|---|---|---|
-| `repo:threadit` | https://github.com/tobalsan/threadit.git | `tobalsan` | `~/code/threadit` |
+| Label | Repo | Reference checkout (read-only) |
+|---|---|---|
+| `repo:threadit` | https://github.com/tobalsan/threadit.git | `~/code/threadit` |
 
 ## Rules
 
