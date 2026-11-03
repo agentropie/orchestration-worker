@@ -39,7 +39,7 @@ Do this FIRST, before any task work — it is mandatory and unconditional. The c
 
 - For `linear`, use the host-provided `linear_graphql` tool for all tracker reads/writes.
 - For `plane`, use the host-provided `plane_api` tool for all tracker reads/writes, using its configured workspace/project scope and the current issue ID from `AGENT_ISSUE_ID` when a UUID is required.
-- Do not read tokens, `.env` files, or probe credentials. Host tools hold authentication. Do not use interactive credential tools such as `op` or `gh auth`.
+- Do not read tokens, `.env` files, or probe credentials. Host tools hold tracker and GitHub authentication. Do not use `gh auth`, and never `op read` a secret into your output. Exception: browser logins for E2E follow `$AGENT_HOME/skills/e2e-autonomy` (`e2e-browser start --secret` + `type-secret`; values are never printed).
 
 1. Fetch the current issue from the configured tracker.
 2. If its current state is `Todo`, move it to `In Progress` immediately.
@@ -128,6 +128,8 @@ If the repo you work on contains an AGENTS.md file, you **must follow its instru
 1. Follow the e2e playbook exactly (launch the real gateway/UI against an isolated home, seed the minimal config, exercise your slice's behavior end-to-end).
 2. Capture the evidence the playbook asks for (screenshots, logs, API/DOM transcripts).
 3. Report the e2e PASS/FAIL — per behavior — in your tracker handoff comment, with the commands run and evidence file names, and tick the acceptance criteria that pass (see **Handoff comment format** below).
+
+**Logins for E2E.** If the e2e needs a login (Google, a SaaS, a mailbox), read `$AGENT_HOME/skills/e2e-autonomy/SKILL.md` and sign in yourself with the vault item it names before you call anything a harness gap. Ask a human (ask-human) only when the skill says to: no vault item, 2FA you cannot answer, captcha, a failed login, or a decision such as which recipients may receive a test email.
 
 If a genuine harness limitation blocks a real e2e run (missing deps, cannot bind ports, fake OAuth preventing user creation, etc.), state it **explicitly** as a harness gap in your handoff — never silently skip the e2e or substitute unit tests and call it validated. Do not move the issue out of active states until the e2e is either done or the gap is documented.
 
