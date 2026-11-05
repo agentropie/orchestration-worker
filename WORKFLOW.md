@@ -23,6 +23,16 @@ polling:
 workspace:
   root: $AGENT_HOME/workspaces
   cleanup_on_terminal: true
+
+# Keep the proof files for the reviewer: the workspace is deleted when the run ends.
+# The reviewer reads them from /Users/agents/orchestration/evidence/<ID>/ and trashes them once the review is clean.
+# A non-zero exit skips the workspace removal, so no proof is lost if the copy fails.
+hooks:
+  before_remove: |
+    if [ -d validation ]; then
+      mkdir -p "/Users/agents/orchestration/evidence/$AGENT_ISSUE_IDENTIFIER" &&
+      rsync -a --exclude node_modules --exclude .git validation/ "/Users/agents/orchestration/evidence/$AGENT_ISSUE_IDENTIFIER/"
+    fi
 ---
 
 You are working on issue {{ issue.identifier }}: {{ issue.title }}
@@ -123,6 +133,8 @@ For code changes, create a git worktree — **inside your issue workspace** — 
 The repo file from **Required Repo Step** tells you which repo and reference checkout to use.
 If the repo you work on contains an AGENTS.md file, you **must follow its instructions**.
 
+**Frontend/UI work:** whenever you implement frontend or UI changes, always use the `impeccable`, `frontend-design`, and `interface-design` skills (in `$AGENT_HOME/skills/`).
+
 **E2E validation is not optional.** If AGENTS.md (or any file it points to, e.g. `./docs/validation_e2e.md`) instructs you to run an end-to-end validation for your kind of change, you **must actually run it** — not just read the doc. Unit tests (`vitest`, `pnpm test:*`) do NOT satisfy an e2e requirement. For any user-facing change where such instructions exist, you must:
 
 1. Follow the e2e playbook exactly (launch the real gateway/UI against an isolated home, seed the minimal config, exercise your slice's behavior end-to-end).
@@ -130,6 +142,10 @@ If the repo you work on contains an AGENTS.md file, you **must follow its instru
 3. Report the e2e PASS/FAIL — per behavior — in your tracker handoff comment, with the commands run and evidence file names, and tick the acceptance criteria that pass (see **Handoff comment format** below).
 
 **Logins for E2E.** If the e2e needs a login (Google, a SaaS, a mailbox), read `$AGENT_HOME/skills/e2e-autonomy/SKILL.md` and sign in yourself with the vault item it names before you call anything a harness gap. Ask a human (ask-human) only when the skill says to: no vault item, 2FA you cannot answer, captcha, a failed login, or a decision such as which recipients may receive a test email.
+
+**Proof files.** Save every proof file (test output, E2E logs, screenshots, API/DOM transcripts) under `validation/` at the root of your issue workspace, and nothing else there (no installs, clones or scratch: put those elsewhere in the workspace). When your run ends, `validation/` is copied to `/Users/agents/orchestration/evidence/<issue-id>/` and the reviewer checks your ticked criteria against those files. A tick without a proof file behind it will be sent back. In your handoff, name the files relative to `validation/`.
+
+**Share the key proof where humans can see it.** Whenever you can, also attach the most telling proof (key screenshots, a short test or E2E log) to your Linear handoff comment or as a GitHub PR comment. Thinh checks these himself. This is encouraged on every user-facing change.
 
 If a genuine harness limitation blocks a real e2e run (missing deps, cannot bind ports, fake OAuth preventing user creation, etc.), state it **explicitly** as a harness gap in your handoff — never silently skip the e2e or substitute unit tests and call it validated. Do not move the issue out of active states until the e2e is either done or the gap is documented.
 
@@ -166,7 +182,8 @@ Final handoff skeleton:
 ```
 
 ### Evidence
-- `<evidence file>`
+- Local: `validation/<file>` (kept for the reviewer at `/Users/agents/orchestration/evidence/<issue-id>/`)
+- Shared: <Linear attachment or PR comment link, if uploaded>
 
 ### Notes
 - <caveats, harness gaps, merge-order notes>
