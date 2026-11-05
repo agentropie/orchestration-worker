@@ -11,7 +11,7 @@ Labels: `repo:yoplai`, `repo:yoplai-extensions`. The label decides which of the 
 
 `tobalsan/yoplai-extensions` is the canonical extensions repo and holds the public extensions only. `algodynai/yoplai-extensions` (also seen as `algodynai/aihub-extensions`) is deprecated: never push or open PRs there, even if an older issue or comment points to it.
 
-Client-private extensions live in a separate repo on the client's organization and are out of scope here. Never add client-specific code, names or config to `tobalsan/yoplai-extensions`. If an issue needs a client-private extension, move it to `Needs Human`.
+Client-private extensions live in a separate repo on the client's organization and are out of scope here. Never add client-specific code, names or config to `tobalsan/yoplai-extensions`. If an issue needs a client-private extension, move it to `Needs Input`.
 
 Do not use `~/code/algodyn/yoplai/extensions` as a reference: it still tracks the deprecated remote.
 

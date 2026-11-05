@@ -12,7 +12,7 @@ tracker:
     - repo:threadit
   active_states: [Todo, In Progress]
   terminal_states: [In Review, Ready to Merge, Done, Cancelled]
-  needs_human: "Needs Human"
+  needs_human: "Needs Input"
 
 polling:
   interval_ms: 10000
@@ -78,8 +78,8 @@ Each repo has its own instructions file in `$AGENT_HOME/repos/`, picked from thi
 - (no repo label matched)
 {%- endfor %}
 
-1. If the list above has no label or more than one, do not guess: comment that the repo is unclear and move the issue to `Needs Human`.
-2. Read that file in full. It gives the repo URL, its read-only reference checkout, and the repo's own rules. If the file is missing or unreadable, move the issue to `Needs Human`.
+1. If the list above has no label or more than one, do not guess: comment that the repo is unclear and move the issue to `Needs Input`.
+2. Read that file in full. It gives the repo URL, its read-only reference checkout, and the repo's own rules. If the file is missing or unreadable, move the issue to `Needs Input`.
 3. Its rules apply on top of this workflow. If they conflict with this workflow, the repo file wins for that repo.
 4. Add the file you read to your claim comment (e.g. `Repo instructions: repos/yoplai.md`), following the newest-comment rule above.
 
@@ -113,7 +113,7 @@ Rules:
    - later PRs: `gh stack link <stack-number> <your-pr-number>` appends yours to the top.
 5. **Race check before linking.** Other workers in the same project may append at the same time. Right before linking, re-read the stack (`gh stack sync`, then `gh stack view --json`). If the top is no longer the branch you based on: `git rebase --onto <new-top> <old-base>`, rerun your tests, `git push --force-with-lease`, `gh pr edit --base <new-top>`, then link. After linking, confirm with `gh stack view --json` that your PR is on top and not flagged as needing a rebase.
 6. **Review only your layer.** Your reviewer subagent reviews `git diff <base-branch>...HEAD`, not the whole stack.
-7. **Lower layers belong to their own issue.** Don't patch a lower PR's code from your layer. If your issue *is* the fix for a lower PR (e.g. review feedback): `gh stack checkout <that-pr>`, commit on its branch, `gh stack rebase --upstack`, `gh stack push`. If a rebase conflicts and you can't resolve it confidently, `gh stack rebase --abort`, then move to `Needs Human`.
+7. **Lower layers belong to their own issue.** Don't patch a lower PR's code from your layer. If your issue *is* the fix for a lower PR (e.g. review feedback): `gh stack checkout <that-pr>`, commit on its branch, `gh stack rebase --upstack`, `gh stack push`. If a rebase conflicts and you can't resolve it confidently, `gh stack rebase --abort`, then move to `Needs Input`.
 8. **Non-interactive only.** Always pass explicit arguments. Never run interactive commands (`gh stack modify`, `gh stack switch`, bare `gh stack checkout` / `gh stack submit`); if you use `submit`, pass `--auto`. Never unstack or delete a stack.
 9. **Handoff comment** includes: PR URL, stack number, your position in the stack, and the branch directly below yours.
 10. **Merging** (whoever merges): bottom-up only, with `gh stack merge <pr-number> --yes --merge` (lands that PR and everything below it in one operation). Only do it when every PR up to that one is approved and green. Don't `gh pr merge` a mid-stack PR, and don't enable auto-merge (unsupported on stacks).
@@ -207,7 +207,7 @@ When code changes are needed:
 
 ## Blockers
 
-If requirements, ownership, base branch, dependency state, credentials, or validation risk are unclear, ask for human input instead of guessing. Update the tracker comment with the blocker, what you tried, and the decision needed, then move the issue to `Needs Human` and stop.
+If requirements, ownership, base branch, dependency state, credentials, or validation risk are unclear, ask for human input instead of guessing. Update the tracker comment with the blocker, what you tried, and the decision needed, then move the issue to `Needs Input` and stop.
 
 ## Completion
 
