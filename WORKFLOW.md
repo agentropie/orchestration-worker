@@ -212,7 +212,7 @@ If requirements, ownership, base branch, dependency state, credentials, or valid
 **One channel per question: Linear or Mattermost, never both.**
 - **Stopping** (the usual case for decisions, approvals, scope, seams): ask on the Linear issue only, as above. Do NOT call `ask-human`. Once the issue is in `Needs Input`, Linear is the channel; Pom can also settle some of these there.
 - **Still working** (you will keep polling `ask-human wait` and continue the run once answered, e.g. a 2FA code, captcha or login mid-e2e): `ask-human` on Mattermost is fine. Keep polling until you get an answer or TIMEOUT; do not park early.
-- On `ask-human` TIMEOUT: do not post an `ask-human park` handoff. Copy the open question to the Linear comment, move to `Needs Input`, and stop.
+- On `ask-human` TIMEOUT: copy the open question to the Linear comment, move to `Needs Input`, then `ask-human park` with a brief note that points to the issue (its URL, "question moved there"), not the full handoff. Then stop.
 
 ## Completion
 
