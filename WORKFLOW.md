@@ -209,6 +209,11 @@ When code changes are needed:
 
 If requirements, ownership, base branch, dependency state, credentials, or validation risk are unclear, ask for human input instead of guessing. Update the tracker comment with the blocker, what you tried, and the decision needed, then move the issue to `Needs Input` and stop.
 
+**One channel per question: Linear or Mattermost, never both.**
+- **Stopping** (the usual case for decisions, approvals, scope, seams): ask on the Linear issue only, as above. Do NOT call `ask-human`. Once the issue is in `Needs Input`, Linear is the channel; Pom can also settle some of these there.
+- **Still working** (you will keep polling `ask-human wait` and continue the run once answered, e.g. a 2FA code, captcha or login mid-e2e): `ask-human` on Mattermost is fine. Keep polling until you get an answer or TIMEOUT; do not park early.
+- On `ask-human` TIMEOUT: do not post an `ask-human park` handoff. Copy the open question to the Linear comment, move to `Needs Input`, and stop.
+
 ## Completion
 
 Validate the change before handoff. When the task is complete, leave the issue out of active states: move it to `In Review` when work is done and a PR is open or updated, or to a terminal state only when the workflow explicitly calls for it.
