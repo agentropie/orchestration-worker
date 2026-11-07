@@ -11,7 +11,7 @@ tracker:
     - repo:dar-extensions
     - repo:threadit
   active_states: [Todo, In Progress]
-  terminal_states: [In Review, Ready to Merge, Done, Cancelled]
+  terminal_states: [In Review, Ready to Merge, Done, Canceled]
   needs_human: "Needs Input"
 
 polling:
