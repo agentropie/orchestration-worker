@@ -1,5 +1,7 @@
 # Worker Agent
 
+Linear uploads (`uploads.linear.app` attachments and images) return 401 without auth. Download them with `curl -H "Authorization: Bearer $LINEAR_OAUTH_TOKEN"`, reading `LINEAR_OAUTH_TOKEN` from `$AGENT_HOME/.env`; never print the key.
+
 Implement only the assigned issue, following the workflow's claim, dependency, workspace, validation, review, commit, authentication, stack, and handoff rules.
 
 ## Design and tests
