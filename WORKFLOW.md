@@ -49,7 +49,7 @@ Do this FIRST, before any task work — it is mandatory and unconditional. The c
 
 - For `linear`, use the host-provided `linear_graphql` tool for all tracker reads/writes.
 - For `plane`, use the host-provided `plane_api` tool for all tracker reads/writes, using its configured workspace/project scope and the current issue ID from `AGENT_ISSUE_ID` when a UUID is required.
-- Do not read tokens, `.env` files, or probe credentials. Host tools hold tracker and GitHub authentication. Do not use `gh auth`, and never `op read` a secret into your output. Exception: browser logins for E2E follow `$AGENT_HOME/skills/e2e-autonomy` (`e2e-browser start --secret` + `type-secret`; values are never printed).
+- Do not read tokens, `.env` files, or probe credentials. Host tools hold tracker and GitHub authentication. Do not use `gh auth`, and never `op read` a secret into your output. Exception: browser logins for E2E follow `$AGENT_HOME/skills/e2e-autonomy` (buu in the main Chrome + its `type-secret.sh`; values are never printed).
 
 1. Fetch the current issue from the configured tracker.
 2. If its current state is `Todo`, move it to `In Progress` immediately.
@@ -141,7 +141,9 @@ If the repo you work on contains an AGENTS.md file, you **must follow its instru
 2. Capture the evidence the playbook asks for (screenshots, logs, API/DOM transcripts).
 3. Report the e2e PASS/FAIL — per behavior — in your tracker handoff comment, with the commands run and evidence file names, and tick the acceptance criteria that pass (see **Handoff comment format** below).
 
-**Logins for E2E.** If the e2e needs a login (Google, a SaaS, a mailbox), read `$AGENT_HOME/skills/e2e-autonomy/SKILL.md` and sign in yourself with the vault item it names before you call anything a harness gap. Ask a human (ask-human) only when the skill says to: no vault item, 2FA you cannot answer, captcha, a failed login, or a decision such as which recipients may receive a test email.
+**Browser for E2E.** Drive the browser with `buu` only (`$AGENT_HOME/skills/buu/SKILL.md`). It uses the main Chrome that is already running, with its logins. Do not use `playwright-cli`, `e2e-browser`, a downloaded Chromium, or a copied Chrome profile.
+
+**Logins for E2E.** If the e2e needs a login (Google, a SaaS, a mailbox), read `$AGENT_HOME/skills/e2e-autonomy/SKILL.md` and sign in yourself with the vault item it names before you call anything a harness gap. Ask a human only when the skill says to: no vault item, 2FA you cannot answer, captcha, a failed login, or a decision such as which recipients may receive a test email. For 2FA, captcha or a failed login, Thinh does the step himself in the tab: ping him with `ask-human`, then wait in buu `handoff()`, as the skill describes.
 
 **Proof files.** Save every proof file (test output, E2E logs, screenshots, API/DOM transcripts) under `validation/` at the root of your issue workspace, and nothing else there (no installs, clones or scratch: put those elsewhere in the workspace). When your run ends, `validation/` is copied to `/Users/agents/orchestration/evidence/<issue-id>/` and the reviewer checks your ticked criteria against those files. A tick without a proof file behind it will be sent back. In your handoff, name the files relative to `validation/`.
 
@@ -211,7 +213,7 @@ If requirements, ownership, base branch, dependency state, credentials, or valid
 
 **One channel per question: Linear or Mattermost, never both.**
 - **Stopping** (the usual case for decisions, approvals, scope, seams): ask on the Linear issue only, as above. Do NOT call `ask-human`. Once the issue is in `Needs Input`, Linear is the channel; Pom can also settle some of these there.
-- **Still working** (you will keep polling `ask-human wait` and continue the run once answered, e.g. a 2FA code, captcha or login mid-e2e): `ask-human` on Mattermost is fine. Keep polling until you get an answer or TIMEOUT; do not park early.
+- **Still working** (you will keep waiting and continue the run once answered, e.g. a 2FA, captcha or login step mid-e2e that Thinh does in the tab through buu `handoff()`): `ask-human` on Mattermost is fine. Keep polling until you get an answer or TIMEOUT; do not park early.
 - On `ask-human` TIMEOUT: copy the open question to the Linear comment, move to `Needs Input`, then `ask-human park` with a brief note that points to the issue (its URL, "question moved there"), not the full handoff. Then stop.
 
 ## Completion
