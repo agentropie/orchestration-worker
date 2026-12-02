@@ -135,9 +135,9 @@ If the repo you work on contains an AGENTS.md file, you **must follow its instru
 
 **Frontend/UI work:** whenever you implement frontend or UI changes, always use the `impeccable`, `frontend-design`, and `interface-design` skills (in `$AGENT_HOME/skills/`).
 
-**UI issues with mockups.** An issue has mockups if its description, comments, or attachments contain screen images, or if a mockup file (HTML, Figma export, PNG) is linked or attached, including in Linear project Resources.
+**UI issues with mockups.** An issue has mockups if its description, comments, or attachments contain screen images, or if a mockup file (HTML, Figma export, PNG) is linked or attached, including in Linear project Resources. Compare only the screens and states named in the issue's **Visual acceptance** section. If it names none, use all mockup screens linked or attached to the issue itself, not sibling screens in project Resources.
 
-- Download every mockup to `validation/mockups/` in the issue workspace. For Linear uploads only, follow the AGENTS.md auth instructions as an exception to the tracker credential rule. Render HTML mockups with `buu` (`$AGENT_HOME/skills/buu/SKILL.md`) and capture each state named in the issue using the mockup's own controls (e.g. a lab bar).
+- Download the in-scope mockups to `validation/mockups/` in the issue workspace. For `uploads.linear.app` downloads only, follow the auth instructions in `$AGENT_HOME/AGENTS.md` as an exception to the tracker credential rule. Render HTML mockups with `buu` (`$AGENT_HOME/skills/buu/SKILL.md`) and capture each in-scope state using the mockup's own controls (e.g. a lab bar).
 - The look is part of the spec. "Reuse components and tokens" or "do not copy CSS" means rebuild the same look with app tokens and components, not drop it. Extend shared components when they lack what the mockup needs (e.g. an avatar slot or icon button).
 - If the API does not return data shown in the mockup (avatars, roles, counts), use data the client already has or list it as a handoff gap. Never omit it silently.
 
@@ -153,7 +153,7 @@ Why: ALG-767 passed behavior checks without matching the mockups.
 
 **Logins for E2E.** If the e2e needs a login (Google, a SaaS, a mailbox), read `$AGENT_HOME/skills/e2e-autonomy/SKILL.md` and sign in yourself with the vault item it names before you call anything a harness gap. Ask a human only when the skill says to: no vault item, 2FA you cannot answer, captcha, a failed login, or a decision such as which recipients may receive a test email. For 2FA, captcha or a failed login, Thinh does the step himself in the tab: ping him with `ask-human`, then wait in buu `handoff()`, as the skill describes.
 
-**Visual proof for mockups.** Before handoff, capture the build with `buu` in every mockup state at 1440×900 and 390×844, plus dark theme where shown. Save one side-by-side image per state and viewport/theme in `validation/visual/` (real mockup left, build right). Fix visible gaps before handoff. If a mockup state cannot be reached or rendered, follow **Blockers** and park in `Needs Input`; never skip the comparison.
+**Visual proof for mockups.** Before handoff, use `buu` to capture both halves of each in-scope renderable mockup state at the same viewport and theme: 1440×900 and 390×844, plus dark theme where shown. For static images, capture the build in the same state at the reference's own size and note that size in the handoff. Save one side-by-side image per state and viewport/theme in `validation/visual/` (real mockup left, build right). Fix visible gaps before handoff. If a mockup state cannot be reached, rendered or compared, follow **Blockers** and park in `Needs Input`; never skip the comparison.
 
 **Proof files.** Save every proof file (test output, E2E logs, screenshots, API/DOM transcripts) under `validation/` at the root of your issue workspace, and nothing else there (no installs, clones or scratch: put those elsewhere in the workspace). When your run ends, `validation/` is copied to `/Users/agents/orchestration/evidence/<issue-id>/` and the reviewer checks your ticked criteria against those files. A tick without a proof file behind it will be sent back. In your handoff, name the files relative to `validation/`.
 
@@ -173,7 +173,7 @@ Your comments are read by humans in Linear, which renders the body as Markdown. 
 
 **Acceptance criteria checklist.** If the issue body has an `## Acceptance criteria` checklist, your final handoff comment must reproduce it as a Markdown task list: every item copied verbatim, same order, nothing added, merged or reworded. Mark `- [x]` only for items you actually verified pass (e2e, tests or inspection), followed by a short evidence pointer. Leave `- [ ]` for anything that failed, was not verified, or is blocked by a harness gap, and say why. This gives a clear picture of what passes acceptance. Do this in your comment only; leave the checkboxes in the issue description untouched.
 
-**Visual parity handoff.** For UI issues with mockups, add `Visual parity: N/N states match`, list each remaining gap with its reason and any waiver, and attach the side-by-side images to the PR or Linear handoff. Only Thinh or the designer can waive a gap.
+**Visual parity handoff.** For UI issues with in-scope mockups, add `Visual parity: N/N states match` (matched states / total in-scope states), list each remaining gap with its reason and any waiver, and attach the side-by-side images to the PR or Linear handoff. Only Thinh or the designer can waive a gap.
 
 Final handoff skeleton:
 
