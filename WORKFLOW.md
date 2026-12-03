@@ -221,12 +221,13 @@ When code changes are needed:
 
 ## Blockers
 
-If requirements, ownership, base branch, dependency state, credentials, or validation risk are unclear, ask for human input instead of guessing. Update the tracker comment with the blocker, what you tried, and the decision needed, then move the issue to `Needs Input` and stop.
+Before asking anything, pick one of three lanes. The test: does Thinh need to **do** something (→ `ask-human`), or to **decide** something (→ Linear)? Anything else, you decide and write it down.
 
-**One channel per question: Linear or Mattermost, never both.**
-- **Stopping** (the usual case for decisions, approvals, scope, seams): ask on the Linear issue only, as above. Do NOT call `ask-human`. Once the issue is in `Needs Input`, Linear is the channel; Pom can also settle some of these there.
-- **Still working** (you will keep waiting and continue the run once answered, e.g. a 2FA, captcha or login step mid-e2e that Thinh does in the tab through buu `handoff()`): `ask-human` on Mattermost is fine. Keep polling until you get an answer or TIMEOUT; do not park early.
-- On `ask-human` TIMEOUT: copy the open question to the Linear comment, move to `Needs Input`, then `ask-human park` with a brief note that points to the issue (its URL, "question moved there"), not the full handoff. Then stop.
+1. **Decide and report (no question).** The choice is reversible, stays on this machine, and breaks no written rule. Examples: which test model to use, using a key already in your own auth file inside an isolated test home, a local workaround for a flaky tool. Go ahead, and state the decision and why in your handoff comment (a "Decisions taken alone" line).
+2. **`ask-human` on Mattermost (keep working).** Only for something Thinh must physically do now so this run can continue: 2FA, captcha, a login in the tab through buu `handoff()`, or adding a missing 1Password item. Poll with `ask-human wait`; the output shows the minutes since the ask. **Stop waiting at 45 minutes** (your run is killed at 60). Then `ask-human close <id>` and fall back to lane 1 if a safe alternative exists, otherwise lane 3.
+3. **Linear `Needs Input` (stop).** A decision that needs Thinh's judgment: scope, product behaviour or design, a one-way door, anything that leaves the machine, costs money or touches prod, anything against a written rule, or requirements, ownership, base branch or dependency state you cannot settle from the issue. Comment the blocker, what you tried and the decision needed, move the issue to `Needs Input`, and stop. Do NOT call `ask-human` for these; Pom can settle some of them there.
+
+**One channel per question, never both.** When you fall back from `ask-human` to Linear, close or park the ask with a short note that points to the issue URL ("question moved there"), so no Mattermost question is left open.
 
 ## Completion
 
