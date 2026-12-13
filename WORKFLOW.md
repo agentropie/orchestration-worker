@@ -9,7 +9,6 @@ tracker:
     - repo:yoplai-extensions
     - repo:dar
     - repo:dar-extensions
-    - repo:threadit
   active_states: [Todo, In Progress]
   terminal_states: [In Review, Ready to Merge, Done, Canceled]
   needs_human: "Needs Input"
@@ -69,7 +68,6 @@ Each repo has its own instructions file in `$AGENT_HOME/repos/`, picked from thi
   "repo:yoplai-extensions": "yoplai.md",
   "repo:dar": "dar.md",
   "repo:dar-extensions": "dar.md",
-  "repo:threadit": "threadit.md",
 } -%}
 {%- set matched = issue.labels | select("in", repo_files) | list -%}
 {% for label in matched %}
