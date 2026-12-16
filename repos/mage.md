@@ -8,12 +8,12 @@ Labels: `repo:mage`, `repo:mage-extensions` (named `repo:yoplai` and `repo:yopla
 
 | Label | Repo | Reference checkout (read-only) |
 |---|---|---|
-| `repo:mage` | https://github.com/tobalsan/yoplai.git | `~/code/algodyn/mage/platform` |
-| `repo:mage-extensions` | https://github.com/tobalsan/yoplai-extensions.git | none: clone from GitHub |
+| `repo:mage` | https://github.com/algodynai/mage.git | `~/code/algodyn/mage/platform` |
+| `repo:mage-extensions` | https://github.com/algodynai/mage-extensions.git | none: clone from GitHub |
 
-`tobalsan/yoplai-extensions` is the canonical extensions repo and holds the public extensions only. `algodynai/yoplai-extensions` (also seen as `algodynai/aihub-extensions`) is deprecated: never push or open PRs there, even if an older issue or comment points to it.
+`algodynai/mage-extensions` is the canonical extensions repo and holds the public extensions only. It was `tobalsan/yoplai-extensions` until 2026-12-16 (old URLs redirect). `algodynai/yoplai-extensions` (also seen as `algodynai/aihub-extensions`) is a different, archived repo: never push or open PRs there, even if an older issue or comment points to it.
 
-Client-private extensions live in a separate repo on the client's organization and are out of scope here. Never add client-specific code, names or config to `tobalsan/yoplai-extensions`. If an issue needs a client-private extension, move it to `Needs Input`.
+Client-private extensions live in a separate repo on the client's organization and are out of scope here. Never add client-specific code, names or config to `algodynai/mage-extensions`. If an issue needs a client-private extension, move it to `Needs Input`.
 
 Do not use `~/code/algodyn/mage/extensions` as a reference checkout: clone from GitHub.
 
