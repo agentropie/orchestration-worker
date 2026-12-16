@@ -5,8 +5,8 @@ tracker:
   # One label per repo. Each label must also appear in the repo_files map below
   # and have a file in $AGENT_HOME/repos/.
   label:
-    - repo:yoplai
-    - repo:yoplai-extensions
+    - repo:mage
+    - repo:mage-extensions
     - repo:dar
     - repo:dar-extensions
   active_states: [Todo, In Progress]
@@ -64,8 +64,8 @@ Do this right after the claim, before reading code or checking dependencies.
 
 Each repo has its own instructions file in `$AGENT_HOME/repos/`, picked from this issue's `repo:*` label:
 {%- set repo_files = {
-  "repo:yoplai": "yoplai.md",
-  "repo:yoplai-extensions": "yoplai.md",
+  "repo:mage": "mage.md",
+  "repo:mage-extensions": "mage.md",
   "repo:dar": "dar.md",
   "repo:dar-extensions": "dar.md",
 } -%}
@@ -79,7 +79,7 @@ Each repo has its own instructions file in `$AGENT_HOME/repos/`, picked from thi
 1. If the list above has no label or more than one, do not guess: comment that the repo is unclear and move the issue to `Needs Input`.
 2. Read that file in full. It gives the repo URL, its read-only reference checkout, and the repo's own rules. If the file is missing or unreadable, move the issue to `Needs Input`.
 3. Its rules apply on top of this workflow. If they conflict with this workflow, the repo file wins for that repo.
-4. Add the file you read to your claim comment (e.g. `Repo instructions: repos/yoplai.md`), following the newest-comment rule above.
+4. Add the file you read to your claim comment (e.g. `Repo instructions: repos/mage.md`), following the newest-comment rule above.
 
 ## Dependencies
 
