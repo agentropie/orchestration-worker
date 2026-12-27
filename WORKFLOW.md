@@ -15,7 +15,7 @@ tracker:
 
 polling:
   interval_ms: 10000
-  max_concurrent: 5
+  max_concurrent: 3
   max_retries: 3
   retry_backoff_ms: 30000
 
@@ -171,7 +171,7 @@ Your comments are read by humans in Linear, which renders the body as Markdown. 
 
 **Acceptance criteria checklist.** If the issue body has an `## Acceptance criteria` checklist, your final handoff comment must reproduce it as a Markdown task list: every item copied verbatim, same order, nothing added, merged or reworded. Mark `- [x]` only for items you actually verified pass (e2e, tests or inspection), followed by a short evidence pointer. Leave `- [ ]` for anything that failed, was not verified, or is blocked by a harness gap, and say why. This gives a clear picture of what passes acceptance. Do this in your comment only; leave the checkboxes in the issue description untouched.
 
-**Visual parity handoff.** For UI issues with in-scope mockups, add `Visual parity: N/N states match` (matched states / total in-scope states), list each remaining gap with its reason and any waiver, and attach the side-by-side images to the PR or Linear handoff. Only Thinh or the designer can waive a gap.
+**Visual parity handoff.** For UI issues with in-scope mockups, add `Visual parity: N/N states match` (matched states / total in-scope states), list each remaining gap with its reason and any waiver, and attach the side-by-side images to the PR or Linear handoff. Only Thinh or the designer can waive a gap, except the standing visual waivers in the repo file (`$AGENT_HOME/repos/`). A state whose only gaps are waived counts as matching.
 
 Final handoff skeleton:
 

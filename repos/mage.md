@@ -23,3 +23,18 @@ Do not use `~/code/algodyn/mage/extensions` as a reference checkout: clone from 
 - Run tests with `MAGE_HOME` and `YOPLAI_HOME` unset (`env -u MAGE_HOME -u YOPLAI_HOME pnpm test ...`). Agent shells may inherit them (`YOPLAI_HOME` is still read as a fallback), and tests that override `HOME` would otherwise load the real config.
 - A production Mage gateway runs on this machine. Never restart it, never run a second `mage gateway` by hand, and never change the existing `tailscale serve` entries. For a live preview, use `pnpm dev` from your own worktree: it picks free ports.
 - Never run `pnpm build` in a reference checkout. Prod loads built extensions from there, so a build there is a production change.
+- **Tests: targeted locally, full suite in CI.** Locally run the changed and regression test files (`pnpm exec vitest run <files>`, with the env unset as above), plus `lint`, `typecheck` and `build`. Do not run the full `pnpm test` or `pnpm test:gateway`, and tell your fix and review subagents the same. After you push, poll `gh pr checks` until CI ends and fix failures by running only the failing files. CI runs the whole suite in parallel shards; a local full run takes over 10 minutes when several workers share this Mac.
+  - Exception: CI runs only on PRs based on `main`. For an upper stack layer (or any PR with no CI run on its head), run the full suite once locally, on the final commit.
+  - E2E validation is still required.
+
+## Standing visual waivers
+
+Approved gaps between the static mockups and the shipped app. They need no per-issue waiver. List them in the handoff as "standing waiver" and count the state as matching.
+
+- Dark-mode text smoothing (`-webkit-font-smoothing`).
+- `DialogSheet` scrim.
+- Shipped composer, header, `+` tab and `@` button chrome.
+- Shipped Simple-view trace and step rows.
+- Clock drift: live timers within 2 seconds, fixture timestamps within 2 minutes.
+
+A waiver does not apply when the issue itself changes that element or its **Visual acceptance** list names it. Every other gap still needs a waiver from Thinh or the designer.
