@@ -15,7 +15,7 @@ tracker:
 
 polling:
   interval_ms: 10000
-  max_concurrent: 3
+  max_concurrent: 5
   max_retries: 3
   retry_backoff_ms: 30000
 
