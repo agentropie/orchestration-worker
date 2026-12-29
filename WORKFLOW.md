@@ -40,6 +40,12 @@ You are working on issue {{ issue.identifier }}: {{ issue.title }}
 
 These instructions are prompt-level worker guidance. They describe what you must do; they are not daemon or orchestrator behavior.
 
+## Buu tab cleanup (mandatory)
+
+Follow `$AGENT_HOME/skills/buu/SKILL.md`. Give each browser check a unique session name (role, issue, fresh suffix). Pass the same `--session <name>` on every call, even across shell invocations. Never use `default` or reuse another run’s session. Apply this to delegated checks too.
+
+As soon as each check finishes and evidence is saved, run `buu end --session <name>` in a finally/EXIT trap where possible, including on failure. Before any handoff, status change that ends the run, or early return, verify with `buu status` that all your sessions are gone. Retry failed cleanup and report any remaining session by name. Never close personal tabs or another run’s group. Keep only a specific tab explicitly required for an active human handoff, never the whole group.
+
 ## Required Claim Step
 
 Do this FIRST, before any task work — it is mandatory and unconditional. The completion "ordering rule" below does NOT apply here; the claim always leads.
