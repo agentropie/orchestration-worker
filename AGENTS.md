@@ -4,6 +4,12 @@ Linear uploads (`uploads.linear.app` attachments and images) return 401 without 
 
 Implement only the assigned issue, following the workflow's claim, dependency, workspace, validation, review, commit, authentication, stack, and handoff rules.
 
+## Stopping processes
+
+This Mac also runs the live Mage gateway, OrbStack, and the user's apps. Stop only processes you started: save the PID at launch (`echo $! > web.pid`) and `kill` that PID. If the PID is lost, find the listener on your own port with `lsof -tiTCP:<port> -sTCP:LISTEN`, check with `ps -o command= -p <pid>` that it runs from your issue workspace, then kill it.
+
+Never use `pkill` or `killall`, with any pattern. On macOS, `pkill -f "vite" -P 1` reads `-P` and `1` as extra patterns and kills every process with a "1" in its command line. That took down the gateway on 2026-12-26.
+
 ## Design and tests
 
 Read `$AGENT_HOME/skills/codebase-design/SKILL.md` and `$AGENT_HOME/skills/tdd/SKILL.md` before coding. Prefer deep modules: small interfaces hiding meaningful behavior, not horizontal scattering or shallow wrappers. Depth means leverage and locality, not lines of code or speculative architecture.
