@@ -22,6 +22,8 @@ async fn main() {
     plugins.push(std::sync::Arc::new(runner_codex::RunnerCodexExtension) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-runner-opencode")]
     plugins.push(std::sync::Arc::new(runner_opencode::RunnerOpenCodeExtension) as std::sync::Arc<dyn host_api::Extension>);
+    #[cfg(feature = "stock-runner-agy")]
+    plugins.push(std::sync::Arc::new(runner_agy::RunnerAgyExtension) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-runner-cli")]
     plugins.push(std::sync::Arc::new(runner_cli::RunnerCliExtension) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-runner-fake")]
@@ -32,6 +34,8 @@ async fn main() {
     plugins.push(std::sync::Arc::new(chat_pi::ChatPiExtension) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-chat-codex")]
     plugins.push(std::sync::Arc::new(chat_codex::ChatCodexExtension) as std::sync::Arc<dyn host_api::Extension>);
+    #[cfg(feature = "stock-chat-agy")]
+    plugins.push(std::sync::Arc::new(chat_agy::ChatAgyExtension) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-chat-web")]
     plugins.push(std::sync::Arc::new(chat_web::ChatWebExtension::default()) as std::sync::Arc<dyn host_api::Extension>);
     #[cfg(feature = "stock-tui")]
