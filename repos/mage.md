@@ -36,5 +36,6 @@ Approved gaps between the static mockups and the shipped app. They need no per-i
 - Shipped composer, header, `+` tab and `@` button chrome.
 - Shipped Simple-view trace and step rows.
 - Clock drift: live timers within 2 seconds, fixture timestamps within 2 minutes.
+- Open loops issues only (mockup v4): the left rail, meaning its icons, the orange dot on Chats, the settings gear at the foot, its start under the top bar, and the missing line between the rail and the page. Source: ALG-1190.
 
 A waiver does not apply when the issue itself changes that element or its **Visual acceptance** list names it. Every other gap still needs a waiver from Thinh or the designer.
