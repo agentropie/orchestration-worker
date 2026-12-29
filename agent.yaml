@@ -3,13 +3,13 @@ name: "Worker"
 description: Implements Linear issues as code
 
 runner:
-  use: codex
-  model: gpt-6.2-sol
-#  use: pi
-#  provider: anthropic
-#  model: claude-sonnet-5-5
+  use: pi
+  # Signal guard trial: plain pi except for ids in guarded-issues beside this script. Remove if use is not pi.
+  command: /Users/agents/pom/scripts/dar-guard/pi-guarded
+  provider: anthropic
+  model: claude-sonnet-5-6
   thinking: medium
-  max_run_timeout_ms: 3600000
+  max_run_timeout_ms: 7200000
   stall_timeout_ms: 600000
 
 system_files:
